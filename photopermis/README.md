@@ -63,11 +63,12 @@ Une fois le site hébergé sur Cloudflare (ou Vercel), le dépôt peut repasser 
 
 ## Annonces : une page par type de document
 
-Le paramètre `doc` adapte le titre et présélectionne le document :
+Sans paramètre, le titre est générique. Le paramètre `doc` l'adapte et présélectionne le document :
 
 | URL finale de l'annonce                    | Titre affiché                     |
 |--------------------------------------------|-----------------------------------|
-| `https://photopermis.fr/`                  | Votre photo de permis…            |
+| `https://photopermis.fr/`                  | Votre photo, faite chez vous.     |
+| `https://photopermis.fr/?doc=permis`       | Votre photo de permis…            |
 | `https://photopermis.fr/?doc=titre-sejour` | Votre photo de titre de séjour…   |
 | `https://photopermis.fr/?doc=identite`     | Votre photo d'identité…           |
 | `https://photopermis.fr/?doc=passeport`    | Votre photo de passeport…         |
