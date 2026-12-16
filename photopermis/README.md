@@ -37,8 +37,9 @@ Seule `404.html` utilise des chemins absolus (`/assets/…`), car elle peut êtr
 Gratuit, usage commercial autorisé, et le DNS de photopermis.fr est déjà chez Cloudflare.
 
 1. Cloudflare → Workers & Pages → Créer → Pages → Importer un dépôt Git → `enzoamr/Manage`.
-2. Branche de production `claude/keen-davinci-0rt1sv` (ou `main` après fusion) · Framework : aucun ·
+2. Branche de production `main` · Framework : aucun ·
    Commande de build : vide · Répertoire de sortie : `photopermis`.
+   Ce qui est sur `main` est en ligne. Les autres branches (`claude/…`) ont chacune leur aperçu `….pages.dev`.
 3. Vérifier le site sur l'adresse `….pages.dev` (le tag Google ne s'y charge pas, c'est voulu).
 4. Domaines personnalisés → ajouter `photopermis.fr`. Si Cloudflare signale un enregistrement existant :
    supprimer les A/AAAA de `photopermis.fr` (l'ancien WordPress) puis recommencer.
