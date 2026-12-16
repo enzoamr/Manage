@@ -46,5 +46,5 @@ Tous les autres paramètres (`gclid`, `gbraid`, `wbraid`, `utm_*`…) sont recop
 
 ## Modifier
 
-- Prix (11,99 €) : chercher `11,99` et `11.99` dans `index.html` (hero, tarif, FAQ, barre mobile, script, données structurées).
+- Prix (11,99 €) : dans `index.html`, carte tarif (`price__amount` + `price__cur`), FAQ, sous le dernier bouton (`final__micro`) et données structurées (`11.99`). L'image de partage `assets/img/og-image.png` l'affiche aussi. Volontairement absent du haut de page et de la barre mobile.
 - Textes des documents (titre, `dt` envoyé à l'app) : objet `window.PP_DOCS` dans `index.html`.
