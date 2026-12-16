@@ -7,6 +7,7 @@
 <meta name="description" content="Conditions générales d’utilisation de l’application et du service Photo Permis, édités par Vanguard Limited (Malte).">
 <link rel="canonical" href="https://photopermis.fr/termes/">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="sYCh_SnOWgF38mslrJmmg7hMZ9rnq4VhntOdGlNpUiU">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="website">
@@ -40,8 +41,15 @@
   gtag('js', new Date());
   gtag('config', 'GT-WK5G75WT');   /* Google tag : envoie aussi vers GA4 G-6MEWEBX4GV */
   gtag('config', 'AW-17833343350'); /* Google Ads */
+  /* Le tag ne se charge que sur photopermis.fr : les aperçus (GitHub, pages.dev, vercel.app, local) n’envoient rien à GA4 / Ads */
+  (function () {
+    if (!/(^|\.)photopermis\.fr$/.test(location.hostname)) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=GT-WK5G75WT';
+    document.head.appendChild(s);
+  })();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WK5G75WT"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",

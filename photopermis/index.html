@@ -7,6 +7,7 @@
 <meta name="description" content="Faites votre photo de permis de conduire depuis votre téléphone : ePhoto conforme aux normes ANTS et code ePhoto reçus par email en moins de 5 minutes. Reprise gratuite et illimitée.">
 <link rel="canonical" href="https://photopermis.fr/">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="sYCh_SnOWgF38mslrJmmg7hMZ9rnq4VhntOdGlNpUiU">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="website">
@@ -39,8 +40,15 @@
   gtag('js', new Date());
   gtag('config', 'GT-WK5G75WT');   /* Google tag : envoie aussi vers GA4 G-6MEWEBX4GV */
   gtag('config', 'AW-17833343350'); /* Google Ads */
+  /* Le tag ne se charge que sur photopermis.fr : les aperçus (GitHub, pages.dev, vercel.app, local) n’envoient rien à GA4 / Ads */
+  (function () {
+    if (!/(^|\.)photopermis\.fr$/.test(location.hostname)) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=GT-WK5G75WT';
+    document.head.appendChild(s);
+  })();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WK5G75WT"></script>
 
 <script type="application/ld+json">
 {
@@ -1241,14 +1249,17 @@ button{font:inherit}
   });
   sync();
 
-  /* 3. Suivi des clics CTA (même événement que l’ancien site) */
+  /* 3. Suivi des clics CTA : mêmes événements que l’ancien site.
+        photo_cta_click pour les boutons du haut (ancien widget 1),
+        photo_cta_click_v2 pour le bloc du bas (ancien widget 2). */
   d.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a.js-cta') : null;
     if (!a || typeof window.gtag !== 'function') return;
     var key = a.getAttribute('data-doc') || current;
+    var v2 = a.getAttribute('data-cta') === 'final';
     var now = new Date();
-    window.gtag('event', 'photo_cta_click', {
-      event_category: 'PhotoPermis_Widget',
+    window.gtag('event', v2 ? 'photo_cta_click_v2' : 'photo_cta_click', {
+      event_category: v2 ? 'PhotoPermis_Widget_V2' : 'PhotoPermis_Widget',
       event_label: (DOCS[key] || DOCS.permis).dt,
       cta_location: a.getAttribute('data-cta') || 'autre',
       heure_precise: now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0'),

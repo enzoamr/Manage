@@ -12,6 +12,8 @@ termes/index.html                  conditions générales d'utilisation
 politique-confidentialite/index.html  politique de confidentialité
 404.html                           page « introuvable »
 robots.txt, sitemap.xml            référencement
+_redirects, _headers               redirections et en-têtes (Cloudflare Pages / Netlify)
+vercel.json                        la même chose pour Vercel
 favicon.ico
 assets/css/pages.css               styles des pages secondaires
 assets/js/pages.js                 script des pages secondaires (cookies, formulaire, sommaire)
@@ -30,17 +32,33 @@ Seule `404.html` utilise des chemins absolus (`/assets/…`), car elle peut êtr
 | `https://photopermis.fr/assistance`              | App Store : URL d'assistance                  |
 | `https://photopermis.fr/politique-confidentialite/` | Google Play : politique de confidentialité |
 
-## Mise en ligne
+## Mise en ligne (recommandé : Cloudflare Pages)
 
-Déposer tout le contenu du dossier à la racine de `photopermis.fr` (hébergeur actuel en FTP, GitHub Pages, Cloudflare Pages ou Netlify).
-Ensuite : vider le cache Cloudflare et déclarer `https://photopermis.fr/sitemap.xml` dans la Search Console
-(l'ancien sitemap WordPress `sitemap_index.xml` disparaît).
+Gratuit, usage commercial autorisé, et le DNS de photopermis.fr est déjà chez Cloudflare.
+
+1. Cloudflare → Workers & Pages → Créer → Pages → Importer un dépôt Git → `enzoamr/Manage`.
+2. Branche de production `claude/keen-davinci-0rt1sv` (ou `main` après fusion) · Framework : aucun ·
+   Commande de build : vide · Répertoire de sortie : `photopermis`.
+3. Vérifier le site sur l'adresse `….pages.dev` (le tag Google ne s'y charge pas, c'est voulu).
+4. Domaines personnalisés → ajouter `photopermis.fr`. Si Cloudflare signale un enregistrement existant :
+   supprimer les A/AAAA de `photopermis.fr` (l'ancien WordPress) puis recommencer.
+   **Ne pas toucher** aux MX et TXT (mails Google Workspace, validations Google) ni à `app` et `aide`.
+5. Règles → Redirect Rules → modèle « Redirect from WWW to root ».
+   Aujourd'hui c'est WordPress qui renvoie `www` vers `photopermis.fr` : sans cette règle, `www` ne marchera plus.
+6. SSL/TLS → Certificats Edge → « Toujours utiliser HTTPS » (même raison : c'était WordPress qui le faisait).
+7. Mise en cache → Configuration → Purger tout.
+8. Search Console → Sitemaps : ajouter `sitemap.xml` (les anciens sitemaps WordPress redirigent dessus).
+9. Après quelques jours sans souci : résilier l'hébergement WordPress (pas le nom de domaine).
+
+Sur Vercel : Root Directory `photopermis`, preset « Other », pas de build ; `vercel.json` gère les redirections.
+Le plan gratuit Hobby de Vercel est réservé à un usage non commercial.
 
 ## Aperçu en ligne (GitHub Pages)
 
 Settings → Pages → Source « Deploy from a branch », branche `claude/keen-davinci-0rt1sv`, dossier `/ (root)`.
 Le site est servi sur `https://enzoamr.github.io/Manage/photopermis/` et se met à jour à chaque push.
 Sur un compte GitHub gratuit, Pages ne marche que si le dépôt est public.
+Une fois le site hébergé sur Cloudflare (ou Vercel), le dépôt peut repasser en privé : seul cet aperçu s'arrête.
 
 ## Annonces : une page par type de document
 
@@ -58,7 +76,12 @@ Tous les autres paramètres (`gclid`, `gbraid`, `wbraid`, `utm_*`…) sont recop
 ## Suivi
 
 - Google tag `GT-WK5G75WT` (qui alimente GA4 `G-6MEWEBX4GV`) et Google Ads `AW-17833343350` sur toutes les pages, linker vers `app.photopermis.fr`.
-- Chaque clic sur un bouton vers l'app envoie `photo_cta_click` (mêmes paramètres qu'avant) + `cta_location` (`header`, `hero`, `documents`, `pricing`, `final`, `sticky`, `404`).
+- Clics vers l'app : mêmes événements que les 2 widgets de l'ancien site. `photo_cta_click` pour les boutons du haut,
+  `photo_cta_click_v2` pour le bloc final, avec les mêmes paramètres + `cta_location`
+  (`header`, `hero`, `documents`, `pricing`, `final`, `sticky`, `404`).
+- Le tag ne se charge que sur `photopermis.fr` et `www.photopermis.fr` : les aperçus (GitHub, pages.dev, vercel.app) n'envoient rien.
+- Balise de validation Search Console (`google-site-verification`) reprise de l'ancien site.
+- Les boutons transmettent à l'app les paramètres d'arrivée (gclid, gbraid, wbraid, utm_…) ; le linker ajoute `_gl` quand les cookies sont acceptés.
 - Le formulaire de contact envoie `contact_email_prepare` (avec le sujet choisi).
 - Consent Mode v2 : tout est refusé par défaut jusqu'au choix dans le bandeau. Le choix est gardé 6 mois dans le cookie `pp_consent` posé sur `.photopermis.fr` (lisible aussi par l'app).
 
