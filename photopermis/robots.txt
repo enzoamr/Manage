@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://photopermis.fr/sitemap.xml

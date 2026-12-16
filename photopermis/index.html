@@ -465,6 +465,7 @@ button{font:inherit}
 .consent{position:fixed;right:16px;bottom:16px;z-index:60;width:min(400px,calc(100% - 32px));padding:20px;border-radius:20px;background:#fff;color:var(--ink-2);font-size:14px;line-height:1.55;box-shadow:0 0 0 1px rgba(12,13,18,.08),0 30px 70px -24px rgba(12,13,18,.45);animation:pp-pop .5s var(--ease) both}
 .consent[hidden]{display:none}
 .consent__title{margin-bottom:6px;color:var(--ink);font-size:15.5px;font-weight:650}
+.consent a{color:var(--ink);font-weight:600;text-underline-offset:2px}
 .consent__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 
 /* Apparition au scroll */
@@ -601,7 +602,7 @@ button{font:inherit}
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="/" aria-label="PhotoPermis, accueil">
+    <a class="brand" href="./" aria-label="PhotoPermis, accueil">
       <img src="assets/img/logo-128.webp" width="32" height="32" alt="">
       PhotoPermis
     </a>
@@ -1158,7 +1159,7 @@ button{font:inherit}
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <a class="brand" href="/"><img src="assets/img/logo-128.webp" width="32" height="32" alt="">PhotoPermis</a>
+      <a class="brand" href="./"><img src="assets/img/logo-128.webp" width="32" height="32" alt="">PhotoPermis</a>
       <p>Votre photo d’identité numérique conforme, réalisée depuis votre téléphone en quelques minutes.</p>
     </div>
     <nav aria-label="Service">
@@ -1171,8 +1172,9 @@ button{font:inherit}
     <nav aria-label="Aide et informations">
       <p class="footer__title">Aide</p>
       <a href="https://aide.photopermis.fr">Centre d’aide</a>
-      <a href="https://photopermis.fr/assistance/">Nous contacter</a>
-      <a href="https://photopermis.fr/termes/">Conditions générales</a>
+      <a href="assistance/">Nous contacter</a>
+      <a href="termes/">Conditions générales</a>
+      <a href="politique-confidentialite/">Confidentialité</a>
       <button type="button" class="linklike js-cookie-settings">Gérer les cookies</button>
     </nav>
     <div>
@@ -1195,7 +1197,7 @@ button{font:inherit}
 
 <div class="consent" id="consent" role="dialog" aria-labelledby="consent-title" hidden>
   <p class="consent__title" id="consent-title">Vos cookies, votre choix</p>
-  <p>Avec votre accord, nous utilisons des cookies Google (Analytics et Ads) pour mesurer l’audience et nos publicités, et personnaliser les annonces. Refuser ne change rien au service.</p>
+  <p>Avec votre accord, nous utilisons des cookies Google (Analytics et Ads) pour mesurer l’audience et nos publicités, et personnaliser les annonces. Refuser ne change rien au service. <a href="politique-confidentialite/#cookies">En savoir plus</a></p>
   <div class="consent__actions">
     <button type="button" class="btn btn--ghost btn--sm" data-consent="denied">Refuser</button>
     <button type="button" class="btn btn--dark btn--sm" data-consent="granted">Accepter</button>
