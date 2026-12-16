@@ -15,8 +15,15 @@ assets/img/                 logo, favicons, image de partage (og-image.png)
 ## Mise en ligne
 
 Déposer le contenu du dossier à la racine de `photopermis.fr` (Cloudflare Pages, Netlify ou FTP chez l'hébergeur).
-Le pied de page pointe vers `/termes/` et `/assistance/` : ces pages existent sur le WordPress actuel ;
-si le WordPress est retiré, il faut les recréer.
+Le pied de page pointe vers `https://photopermis.fr/termes/` et `https://photopermis.fr/assistance/` :
+ces pages existent sur le WordPress actuel ; si le WordPress est retiré, il faut les recréer.
+
+## Aperçu en ligne (GitHub Pages)
+
+Pour voir la page sans rien installer : dans GitHub, Settings → Pages → Source « Deploy from a branch »,
+branche `claude/keen-davinci-0rt1sv`, dossier `/ (root)`. La page est alors servie sur
+`https://enzoamr.github.io/Manage/photopermis/` et se met à jour à chaque push.
+Sur un compte GitHub gratuit, Pages ne marche que si le dépôt est public.
 
 ## Annonces : une page par type de document
 
