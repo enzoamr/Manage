@@ -25,15 +25,12 @@
 <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://app.photopermis.fr">
 
-<!-- Google tag (GA4 + Google Ads) avec Consent Mode v2 -->
+<!-- Bandeau cookies : coller ICI le script de l'outil de consentement (certifié Google, Consent Mode v2), avant le tag Google -->
+
+<!-- Google tag (GA4 + Google Ads) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function () {
-    var m = document.cookie.match(/(?:^|;\s*)pp_consent=(granted|denied)/);
-    var c = m ? m[1] : 'denied';
-    gtag('consent', 'default', { ad_storage: c, ad_user_data: c, ad_personalization: c, analytics_storage: c });
-  })();
   gtag('set', 'url_passthrough', true);
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'linker', { domains: ['app.photopermis.fr'] });
@@ -453,10 +450,9 @@ button{font:inherit}
 .footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.15fr;gap:40px}
 .footer__brand p{max-width:23em;margin-top:14px;color:var(--muted)}
 .footer__title{margin-bottom:12px;color:var(--ink);font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
-.footer a,.linklike{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none}
+.footer a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none}
 .footer .brand{display:inline-flex;padding:0;color:var(--ink)}
-.footer a:hover,.linklike:hover{color:var(--ink)}
-.linklike{border:0;background:none;cursor:pointer;text-align:left}
+.footer a:hover{color:var(--ink)}
 .footer__muted{padding:5px 0;color:var(--muted)}
 .footer__legal{display:flex;justify-content:space-between;gap:32px;margin-top:52px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55}
 .footer__legal p:first-child{max-width:66em}
@@ -469,12 +465,6 @@ button{font:inherit}
 .sticky-cta__text b{display:block;overflow:hidden;color:var(--ink);font-size:15px;text-overflow:ellipsis;white-space:nowrap}
 .sticky-cta__text span{display:block;overflow:hidden;color:var(--muted);font-size:13px;text-overflow:ellipsis;white-space:nowrap}
 
-/* Bandeau cookies */
-.consent{position:fixed;right:16px;bottom:16px;z-index:60;width:min(400px,calc(100% - 32px));padding:20px;border-radius:20px;background:#fff;color:var(--ink-2);font-size:14px;line-height:1.55;box-shadow:0 0 0 1px rgba(12,13,18,.08),0 30px 70px -24px rgba(12,13,18,.45);animation:pp-pop .5s var(--ease) both}
-.consent[hidden]{display:none}
-.consent__title{margin-bottom:6px;color:var(--ink);font-size:15.5px;font-weight:650}
-.consent a{color:var(--ink);font-weight:600;text-underline-offset:2px}
-.consent__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 
 /* Apparition au scroll */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -506,10 +496,6 @@ button{font:inherit}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .compare{grid-template-columns:1fr}
   .sticky-cta{display:flex}
-  .consent{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;padding:14px 14px 12px;font-size:12.5px;line-height:1.45}
-  .consent__title{display:none}
-  .consent__actions{margin-top:10px}
-  .consent .btn--sm{--h:36px}
   .footer{padding-bottom:110px}
 }
 @media (max-width:640px){
@@ -1183,7 +1169,6 @@ button{font:inherit}
       <a href="assistance/">Nous contacter</a>
       <a href="termes/">Conditions générales</a>
       <a href="politique-confidentialite/">Confidentialité</a>
-      <button type="button" class="linklike js-cookie-settings">Gérer les cookies</button>
     </nav>
     <div>
       <p class="footer__title">Contact</p>
@@ -1201,15 +1186,6 @@ button{font:inherit}
 <div class="sticky-cta" role="region" aria-label="Faire ma photo">
   <div class="sticky-cta__text"><b class="js-sticky-title">Photo permis</b><span>Prête en 5&nbsp;min</span></div>
   <a class="btn btn--primary js-cta" data-cta="sticky" href="https://app.photopermis.fr/step1?dt=Permis%20de%20conduire">Faire ma photo</a>
-</div>
-
-<div class="consent" id="consent" role="dialog" aria-labelledby="consent-title" hidden>
-  <p class="consent__title" id="consent-title">Vos cookies, votre choix</p>
-  <p>Avec votre accord, nous utilisons des cookies Google (Analytics et Ads) pour mesurer l’audience et nos publicités, et personnaliser les annonces. Refuser ne change rien au service. <a href="politique-confidentialite/#cookies">En savoir plus</a></p>
-  <div class="consent__actions">
-    <button type="button" class="btn btn--ghost btn--sm" data-consent="denied">Refuser</button>
-    <button type="button" class="btn btn--dark btn--sm" data-consent="granted">Accepter</button>
-  </div>
 </div>
 
 <script>
@@ -1273,24 +1249,13 @@ button{font:inherit}
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* 5. Bandeau cookies (Consent Mode v2) */
-  var banner = d.getElementById('consent');
-  function getConsent() { var m = d.cookie.match(/(?:^|;\s*)pp_consent=(granted|denied)/); return m ? m[1] : null; }
-  function setConsent(v) {
-    var domain = /(^|\.)photopermis\.fr$/.test(location.hostname) ? ';domain=.photopermis.fr' : '';
-    d.cookie = 'pp_consent=' + v + ';max-age=15724800;path=/;SameSite=Lax' + domain + (location.protocol === 'https:' ? ';Secure' : '');
-    if (typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
-    }
-  }
-
-  /* 6. Barre CTA mobile */
+  /* 5. Barre CTA mobile */
   var sticky = d.querySelector('.sticky-cta');
   var heroActions = d.querySelector('.hero__actions');
   var finalPanel = d.querySelector('.final');
   var heroVisible = true, finalVisible = false;
   function updateSticky() {
-    sticky.classList.toggle('is-visible', !heroVisible && !finalVisible && banner.hidden);
+    sticky.classList.toggle('is-visible', !heroVisible && !finalVisible);
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) {
@@ -1301,28 +1266,7 @@ button{font:inherit}
     }).observe(finalPanel);
   }
 
-  function showBanner() { banner.hidden = false; updateSticky(); }
-  function hideBanner() { banner.hidden = true; updateSticky(); }
-  if (!getConsent()) {
-    /* Sur mobile, le bandeau attend le premier scroll pour ne pas masquer le bouton principal */
-    if (window.matchMedia('(max-width: 760px)').matches) {
-      var askOnScroll = function () {
-        if (window.scrollY > 240) { window.removeEventListener('scroll', askOnScroll); showBanner(); }
-      };
-      window.addEventListener('scroll', askOnScroll, { passive: true });
-    } else {
-      showBanner();
-    }
-  }
-  banner.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-consent]');
-    if (!b) return;
-    setConsent(b.getAttribute('data-consent'));
-    hideBanner();
-  });
-  d.querySelectorAll('.js-cookie-settings').forEach(function (b) { b.addEventListener('click', showBanner); });
-
-  /* 7. Apparition douce au scroll */
+  /* 6. Apparition douce au scroll */
   var items = d.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -1335,7 +1279,7 @@ button{font:inherit}
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* 8. Année */
+  /* 7. Année */
   d.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
 </script>

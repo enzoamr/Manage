@@ -26,15 +26,12 @@
 <link rel="stylesheet" href="../assets/css/pages.css">
 <link rel="preconnect" href="https://app.photopermis.fr">
 
-<!-- Google tag (GA4 + Google Ads) avec Consent Mode v2 : identique à la page d'accueil -->
+<!-- Bandeau cookies : coller ICI le script de l'outil de consentement (certifié Google, Consent Mode v2), avant le tag Google -->
+
+<!-- Google tag (GA4 + Google Ads) : identique à la page d'accueil -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  (function () {
-    var m = document.cookie.match(/(?:^|;\s*)pp_consent=(granted|denied)/);
-    var c = m ? m[1] : 'denied';
-    gtag('consent', 'default', { ad_storage: c, ad_user_data: c, ad_personalization: c, analytics_storage: c });
-  })();
   gtag('set', 'url_passthrough', true);
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'linker', { domains: ['app.photopermis.fr'] });
@@ -261,7 +258,6 @@
       <a href="../assistance/">Nous contacter</a>
       <a href="../termes/">Conditions générales</a>
       <a href="../politique-confidentialite/">Confidentialité</a>
-      <button type="button" class="linklike js-cookie-settings">Gérer les cookies</button>
     </nav>
     <div>
       <p class="footer__title">Contact</p>
@@ -275,15 +271,6 @@
     <p>© <span class="js-year">2026</span> PhotoPermis</p>
   </div>
 </footer>
-
-<div class="consent" id="consent" role="dialog" aria-labelledby="consent-title" hidden>
-  <p class="consent__title" id="consent-title">Vos cookies, votre choix</p>
-  <p>Avec votre accord, nous utilisons des cookies Google (Analytics et Ads) pour mesurer l’audience et nos publicités, et personnaliser les annonces. Refuser ne change rien au service. <a href="../politique-confidentialite/#cookies">En savoir plus</a></p>
-  <div class="consent__actions">
-    <button type="button" class="btn btn--ghost btn--sm" data-consent="denied">Refuser</button>
-    <button type="button" class="btn btn--dark btn--sm" data-consent="granted">Accepter</button>
-  </div>
-</div>
 
 <script src="../assets/js/pages.js" defer></script>
 </body>

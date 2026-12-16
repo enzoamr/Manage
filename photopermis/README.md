@@ -16,7 +16,7 @@ _redirects, _headers               redirections et en-têtes (Cloudflare Pages /
 vercel.json                        la même chose pour Vercel
 favicon.ico
 assets/css/pages.css               styles des pages secondaires
-assets/js/pages.js                 script des pages secondaires (cookies, formulaire, sommaire)
+assets/js/pages.js                 script des pages secondaires (formulaire, sommaire, copie)
 assets/fonts/                      Inter + Instrument Serif (auto-hébergées, licence OFL)
 assets/img/                        logo, favicons, image de partage (og-image.png)
 ```
@@ -85,7 +85,9 @@ Tous les autres paramètres (`gclid`, `gbraid`, `wbraid`, `utm_*`…) sont recop
 - Balise de validation Search Console (`google-site-verification`) reprise de l'ancien site.
 - Les boutons transmettent à l'app les paramètres d'arrivée (gclid, gbraid, wbraid, utm_…) ; le linker ajoute `_gl` quand les cookies sont acceptés.
 - Le formulaire de contact envoie `contact_email_prepare` (avec le sujet choisi).
-- Consent Mode v2 : tout est refusé par défaut jusqu'au choix dans le bandeau. Le choix est gardé 6 mois dans le cookie `pp_consent` posé sur `.photopermis.fr` (lisible aussi par l'app).
+- Bandeau cookies : aucun n'est intégré. Coller le script de l'outil de consentement (certifié Google, avec Consent Mode v2)
+  dans le `<head>` de chaque page, à l'emplacement marqué « Bandeau cookies », avant le tag Google.
+  Sans outil, les tags se déclenchent sans consentement, comme sur l'ancien WordPress.
 
 ## Formulaire de contact
 
@@ -101,5 +103,4 @@ Pour recevoir les messages sans passer par la messagerie du visiteur, brancher u
 - Prix (11,99 €) : dans `index.html`, carte tarif (`price__amount` + `price__cur`), FAQ, sous le dernier bouton (`final__micro`) et données structurées (`11.99`). L'image de partage `assets/img/og-image.png` l'affiche aussi. Volontairement absent du haut de page et de la barre mobile.
 - Textes des documents (titre, `dt` envoyé à l'app) : objet `window.PP_DOCS` dans `index.html`.
 - Textes légaux : `termes/index.html` et `politique-confidentialite/index.html`, repris mot pour mot du WordPress.
-  Seul ajout : l'encadré « Sur le site photopermis.fr » (cookies Google) dans l'article 11 de la politique de confidentialité.
 - En-tête et pied de page des pages secondaires : identiques dans les 4 fichiers, à modifier partout.

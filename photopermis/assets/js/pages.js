@@ -1,5 +1,5 @@
 /* PhotoPermis — script des pages secondaires (assistance, conditions, confidentialité, 404).
-   Le Google tag et le Consent Mode sont initialisés dans le <head> de chaque page. */
+   Le Google tag est initialisé dans le <head> de chaque page. */
 (function () {
   'use strict';
   var d = document;
@@ -44,30 +44,7 @@
     onScroll();
   }
 
-  /* 4. Bandeau cookies (Consent Mode v2, même cookie que la page d'accueil) */
-  var banner = d.getElementById('consent');
-  function getConsent() { var m = d.cookie.match(/(?:^|;\s*)pp_consent=(granted|denied)/); return m ? m[1] : null; }
-  function setConsent(v) {
-    var domain = /(^|\.)photopermis\.fr$/.test(location.hostname) ? ';domain=.photopermis.fr' : '';
-    d.cookie = 'pp_consent=' + v + ';max-age=15724800;path=/;SameSite=Lax' + domain + (location.protocol === 'https:' ? ';Secure' : '');
-    if (typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
-    }
-  }
-  if (banner) {
-    if (!getConsent()) banner.hidden = false;
-    banner.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-consent]');
-      if (!b) return;
-      setConsent(b.getAttribute('data-consent'));
-      banner.hidden = true;
-    });
-    d.querySelectorAll('.js-cookie-settings').forEach(function (b) {
-      b.addEventListener('click', function () { banner.hidden = false; });
-    });
-  }
-
-  /* 5. Boutons « Copier » */
+  /* 4. Boutons « Copier » */
   function copyText(text, btn) {
     var done = function () {
       if (!btn) return;
@@ -92,7 +69,7 @@
     b.addEventListener('click', function () { copyText(email(b.getAttribute('data-copy-user')), b); });
   });
 
-  /* 6. Formulaire de contact : prépare l'email dans la messagerie du visiteur */
+  /* 5. Formulaire de contact : prépare l'email dans la messagerie du visiteur */
   var form = d.getElementById('contact-form');
   if (form) {
     var sent = d.getElementById('contact-sent');
@@ -165,7 +142,7 @@
     });
   }
 
-  /* 7. Sommaire des pages légales : ouvert sur ordinateur, section active surlignée */
+  /* 6. Sommaire des pages légales : ouvert sur ordinateur, section active surlignée */
   var toc = d.querySelector('.toc details');
   if (toc) {
     var wide = window.matchMedia('(min-width: 961px)');
@@ -192,12 +169,12 @@
     }
   }
 
-  /* 8. Impression */
+  /* 7. Impression */
   d.querySelectorAll('[data-print]').forEach(function (b) {
     b.addEventListener('click', function () { window.print(); });
   });
 
-  /* 9. Apparition douce */
+  /* 8. Apparition douce */
   var items = d.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var ro = new IntersectionObserver(function (entries) {
@@ -210,6 +187,6 @@
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* 10. Année */
+  /* 9. Année */
   d.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
