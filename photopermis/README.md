@@ -67,7 +67,7 @@ Sans paramètre, le titre est générique. Le paramètre `doc` l'adapte et prés
 
 | URL finale de l'annonce                    | Titre affiché                     |
 |--------------------------------------------|-----------------------------------|
-| `https://photopermis.fr/`                  | Votre photo, faite chez vous.     |
+| `https://photopermis.fr/`                  | Votre ePhoto officielle, faite chez vous. |
 | `https://photopermis.fr/?doc=permis`       | Votre photo de permis…            |
 | `https://photopermis.fr/?doc=titre-sejour` | Votre photo de titre de séjour…   |
 | `https://photopermis.fr/?doc=identite`     | Votre photo d'identité…           |
