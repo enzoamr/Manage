@@ -39,5 +39,5 @@ Tous les autres paramètres (`gclid`, `gbraid`, `wbraid`, `utm_*`…) sont recop
 
 ## Modifier
 
-- Prix : chercher `15` dans `index.html` (hero, tarif, FAQ, barre mobile, données structurées).
+- Prix (11,99 €) : chercher `11,99` et `11.99` dans `index.html` (hero, tarif, FAQ, barre mobile, script, données structurées).
 - Textes des documents (titre, `dt` envoyé à l'app) : objet `window.PP_DOCS` dans `index.html`.

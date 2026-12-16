@@ -70,7 +70,7 @@
       "serviceType": "Photo d’identité numérique (ePhoto)",
       "provider": { "@id": "https://photopermis.fr/#organization" },
       "areaServed": "FR",
-      "offers": { "@type": "Offer", "price": "15.00", "priceCurrency": "EUR", "url": "https://app.photopermis.fr/step1?dt=Permis%20de%20conduire" }
+      "offers": { "@type": "Offer", "price": "11.99", "priceCurrency": "EUR", "url": "https://app.photopermis.fr/step1?dt=Permis%20de%20conduire" }
     },
     {
       "@type": "FAQPage",
@@ -80,7 +80,7 @@
         { "@type": "Question", "name": "Et pour un titre de séjour ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. PhotoPermis vous permet d’obtenir une photo conforme avec code ePhoto pour votre demande de titre de séjour auprès de l’ANEF." } },
         { "@type": "Question", "name": "Combien de temps mon code ePhoto est-il valable ?", "acceptedAnswer": { "@type": "Answer", "text": "Votre code ePhoto est valable 6 mois. Pensez à l’utiliser pour votre démarche dans ce délai." } },
         { "@type": "Question", "name": "Que se passe-t-il si ma photo est refusée ?", "acceptedAnswer": { "@type": "Answer", "text": "Vous pouvez reprendre votre photo gratuitement et sans limite. Nous garantissons des photos conformes, mais de rares refus peuvent survenir selon l’administration : contactez notre support et nous vous accompagnons." } },
-        { "@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": { "@type": "Answer", "text": "15 € TTC pour votre ePhoto avec son code, en paiement unique, sans abonnement. Le prix est toujours affiché avant la validation du paiement. Une planche photo imprimée est disponible en option." } },
+        { "@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": { "@type": "Answer", "text": "11,99 € TTC pour votre ePhoto avec son code, en paiement unique, sans abonnement. Le prix est toujours affiché avant la validation du paiement. Une planche photo imprimée est disponible en option." } },
         { "@type": "Question", "name": "Comment vais-je recevoir ma photo ?", "acceptedAnswer": { "@type": "Answer", "text": "Par email, à l’adresse que vous indiquez lors de la commande. Vous pouvez aussi retrouver votre commande à tout moment dans l’application PhotoPermis sur iPhone ou Android." } },
         { "@type": "Question", "name": "Puis-je faire ma photo depuis un ordinateur ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Importez une photo existante, ou scannez le QR code affiché à l’écran pour prendre la photo avec votre smartphone." } },
         { "@type": "Question", "name": "Mes données sont-elles protégées ?", "acceptedAnswer": { "@type": "Answer", "text": "Vos photos et informations sont utilisées uniquement dans le cadre du service, stockées de manière sécurisée et traitées conformément au RGPD. Le paiement passe par un prestataire sécurisé : aucune donnée bancaire n’est stockée par PhotoPermis." } },
@@ -265,7 +265,7 @@ button{font:inherit}
 /* Étapes */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step{display:flex;flex-direction:column;padding:10px 10px 30px;border-radius:var(--r-lg);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.step__visual{position:relative;display:grid;place-items:center;height:232px;margin-bottom:26px;border-radius:18px;background:var(--bg-2);overflow:hidden}
+.step__visual{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;height:232px;margin-bottom:26px;border-radius:18px;background:var(--bg-2);overflow:hidden}
 .step__num{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 18px 14px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:650}
 .step h3{margin:0 18px;font-size:20px;letter-spacing:-.03em}
 .step p{margin:10px 18px 0;font-size:15.5px}
@@ -296,7 +296,7 @@ button{font:inherit}
 .mail__head span{margin-left:auto}
 .mail__subject{margin-top:10px;color:var(--ink);font-size:15px;font-weight:650;letter-spacing:-.015em}
 .mail__text{margin-top:3px;color:var(--muted);font-size:13px}
-.mail__code{display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--bg-2);color:var(--muted);font-size:12.5px}
+.mail__code{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;white-space:nowrap;margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--bg-2);color:var(--muted);font-size:12.5px}
 .mail__code b{color:var(--ink);font-weight:650;letter-spacing:.03em;font-variant-numeric:tabular-nums}
 
 /* Documents */
@@ -461,7 +461,9 @@ button{font:inherit}
 .sticky-cta.is-visible{transform:none;visibility:visible;transition:transform .4s var(--ease),visibility 0s}
 .sticky-cta__text{flex:1;min-width:0;line-height:1.3}
 .sticky-cta__text b{display:block;overflow:hidden;color:var(--ink);font-size:15px;text-overflow:ellipsis;white-space:nowrap}
-.sticky-cta__text span{color:var(--muted);font-size:13px}
+.sticky-cta__text span{display:block;overflow:hidden;color:var(--muted);font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.sticky-cta__text strong{color:var(--ink);font-weight:650}
+.sticky-cta__text .sticky-cta__extra{display:inline;overflow:visible}
 
 /* Bandeau cookies */
 .consent{position:fixed;right:16px;bottom:16px;z-index:60;width:min(400px,calc(100% - 32px));padding:20px;border-radius:20px;background:#fff;color:var(--ink-2);font-size:14px;line-height:1.55;box-shadow:0 0 0 1px rgba(12,13,18,.08),0 30px 70px -24px rgba(12,13,18,.45);animation:pp-pop .5s var(--ease) both}
@@ -480,7 +482,7 @@ button{font:inherit}
 @media (max-width:960px){
   .hero__grid{grid-template-columns:minmax(0,1fr)}
   .hero__visual{max-width:460px;width:100%;margin-inline:auto;font-size:13.5px}
-  .steps{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .steps{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}
   .docs{grid-template-columns:1fr 1fr}
   .tips{grid-template-columns:1fr}
   .tips__visual{order:2}
@@ -548,6 +550,8 @@ button{font:inherit}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+@media (max-width:400px){.step__visual{height:auto;min-height:232px;padding:22px 0}}
+@media (max-width:359px){.sticky-cta{left:8px;right:8px;gap:8px;padding-left:14px}.sticky-cta .btn{padding:0 15px;font-size:15px}.sticky-cta__text b{font-size:14px;letter-spacing:-.015em}.sticky-cta__extra{display:none!important}}
 </style>
 </head>
 <body>
@@ -643,7 +647,7 @@ button{font:inherit}
 
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg js-cta" data-cta="hero" href="https://app.photopermis.fr/step1?dt=Permis%20de%20conduire">Faire ma photo <svg class="i"><use href="#i-arrow"/></svg></a>
-          <p class="hero__price"><strong>15&nbsp;€ tout compris</strong> Vous payez après la prise de vue</p>
+          <p class="hero__price"><strong>11,99&nbsp;€ tout compris</strong> Vous payez après la prise de vue</p>
         </div>
 
         <ul class="trust">
@@ -1062,7 +1066,7 @@ button{font:inherit}
           <p class="price-card__name">ePhoto + code ePhoto</p>
           <span class="tag">Prête en 5&nbsp;min</span>
         </div>
-        <p class="price"><span class="price__amount">15</span><span class="price__cur">€</span></p>
+        <p class="price"><span class="price__amount">11</span><span class="price__cur">,99&nbsp;€</span></p>
         <p class="price__meta">Paiement unique, TTC. Sans abonnement.</p>
         <ul class="price-card__list">
           <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span>Photo mise aux normes officielles (format, fond, cadrage)</li>
@@ -1116,7 +1120,7 @@ button{font:inherit}
         </details>
         <details class="qa" name="faq">
           <summary>Combien ça coûte&nbsp;?<span class="qa__icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
-          <div class="qa__a"><p>15&nbsp;€ TTC pour votre ePhoto avec son code, en paiement unique, sans abonnement. Le prix est toujours affiché avant la validation du paiement. Une planche photo imprimée est disponible en option.</p></div>
+          <div class="qa__a"><p>11,99&nbsp;€ TTC pour votre ePhoto avec son code, en paiement unique, sans abonnement. Le prix est toujours affiché avant la validation du paiement. Une planche photo imprimée est disponible en option.</p></div>
         </details>
         <details class="qa" name="faq">
           <summary>Comment vais-je recevoir ma photo&nbsp;?<span class="qa__icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
@@ -1148,7 +1152,7 @@ button{font:inherit}
         <div class="final__actions">
           <a class="btn btn--light btn--lg js-cta" data-cta="final" href="https://app.photopermis.fr/step1?dt=Permis%20de%20conduire">Faire ma photo <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
-        <p class="final__micro">15&nbsp;€ tout compris · Vous payez après la prise de vue</p>
+        <p class="final__micro">11,99&nbsp;€ tout compris · Vous payez après la prise de vue</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/fr/app/photos-permis/id6755692959" rel="noopener"><svg class="i-fill"><use href="#i-apple"/></svg><span><small>Télécharger dans</small><b>l’App Store</b></span></a>
           <a class="store" href="https://play.google.com/store/apps/details?id=com.vanguard.photoid&amp;hl=fr" rel="noopener"><svg class="i-fill"><use href="#i-play"/></svg><span><small>Disponible sur</small><b>Google Play</b></span></a>
@@ -1192,7 +1196,7 @@ button{font:inherit}
 </footer>
 
 <div class="sticky-cta" role="region" aria-label="Faire ma photo">
-  <div class="sticky-cta__text"><b class="js-sticky-title">Photo permis · 15&nbsp;€</b><span>Prête en moins de 5&nbsp;min</span></div>
+  <div class="sticky-cta__text"><b class="js-sticky-title">Photo permis</b><span><strong>11,99&nbsp;€</strong><span class="sticky-cta__extra"> · prête en 5&nbsp;min</span></span></div>
   <a class="btn btn--primary js-cta" data-cta="sticky" href="https://app.photopermis.fr/step1?dt=Permis%20de%20conduire">Faire ma photo</a>
 </div>
 
@@ -1232,7 +1236,7 @@ button{font:inherit}
   var stickyTitle = d.querySelector('.js-sticky-title');
   function sync() {
     for (var i = 0; i < ctas.length; i++) ctas[i].href = appUrl(ctas[i].getAttribute('data-doc') || current);
-    if (stickyTitle) stickyTitle.textContent = (DOCS[current] || DOCS.permis).short + ' · 15 €';
+    if (stickyTitle) stickyTitle.textContent = (DOCS[current] || DOCS.permis).short;
   }
 
   /* 2. Choix du document */
